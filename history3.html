@@ -1,0 +1,328 @@
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    min-height: 0;
+}
+
+.yk-icards {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto !important;
+    max-height: none !important;
+    padding: 4px;
+    font-family: Georgia, "Times New Roman", serif !important;
+    color: #603F99;
+    container-type: inline-size;
+}
+
+.yk-icards * {
+    box-sizing: border-box;
+}
+
+.yk-icards h2 {
+    margin: 0 0 16px;
+    padding: 0;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    color: #603F99;
+}
+
+.yk-icards .yk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    height: auto;
+}
+
+.yk-icards a {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    background: #F4F0F9;
+    border: 1px solid #E5DCEF;
+    border-radius: 10px;
+    color: #603F99 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    overflow-wrap: anywhere;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+.yk-icards a:last-child {
+    grid-column: 2 / span 2;
+}
+
+.yk-icards a:hover {
+    background: #E9E0F5;
+    border-color: #603F99;
+}
+
+.yk-icards a:active {
+    background: #DCD0ED;
+}
+
+.yk-icards a:focus-visible {
+    outline: 2px solid #603F99;
+    outline-offset: -3px;
+}
+
+.yk-icards .yk-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.yk-icards .yk-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #603F99;
+    border-radius: 9px;
+    color: #FFFFFF;
+}
+
+.yk-icards .yk-symbol svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.yk-icards .yk-arrow {
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    flex-shrink: 0;
+}
+
+.yk-icards .yk-text {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+}
+
+@container (max-width: 440px) {
+    .yk-icards .yk-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .yk-icards a,
+    .yk-icards a:last-child {
+        grid-column: 1;
+    }
+}
+
+@supports not (container-type: inline-size) {
+    @media (max-width: 440px) {
+        .yk-icards .yk-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .yk-icards a,
+        .yk-icards a:last-child {
+            grid-column: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yk-icards a {
+        transition: none;
+    }
+}
+</style>
+
+<nav class="yk-icards" id="yk-icon-stories" aria-label="Истории коллег">
+
+    <h2>Выберите историю, которую хотите прочитать первой</h2>
+
+    <div class="yk-grid">
+
+        <!-- История 1. Налоговая проверка -->
+
+        <a href="https://e.law.ru/1220428#gl1" target="_top">
+
+            <div class="yk-top">
+                <span class="yk-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 3h10l4 4v14H5z
+                                 M14 3v5h5
+                                 M8 12h8
+                                 M8 16h6"/>
+                    </svg>
+                </span>
+
+                <span class="yk-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <span class="yk-text">
+                Как вышли на связь с неуловимым налоговым инспектором
+            </span>
+
+        </a>
+
+        <!-- История 2. Судебный спор -->
+
+        <a href="https://e.law.ru/1220428#gl2" target="_top">
+
+            <div class="yk-top">
+                <span class="yk-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3v17
+                                 M7 21h10
+                                 M3 6h18
+                                 M6 6l-4 9h8z
+                                 M18 6l-4 9h8z"/>
+                    </svg>
+                </span>
+
+                <span class="yk-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <span class="yk-text">
+                Зачем юристы намеренно ссорились в зале суда
+            </span>
+
+        </a>
+
+        <!-- История 3. Общее собрание -->
+
+        <a href="https://e.law.ru/1220428#gl3" target="_top">
+
+            <div class="yk-top">
+                <span class="yk-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="6" r="3"/>
+                        <path d="M6 20v-3a6 6 0 0 1 12 0v3
+                                 M4 8a3 3 0 0 0 0 6
+                                 M20 8a3 3 0 0 1 0 6
+                                 M2 20v-2
+                                 M22 20v-2"/>
+                    </svg>
+                </span>
+
+                <span class="yk-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <span class="yk-text">
+                Чем мотивировали собственников прийти на общее собрание
+            </span>
+
+        </a>
+
+        <!-- История 4. Переговоры -->
+
+        <a href="https://e.law.ru/1220428#gl5" target="_top">
+
+            <div class="yk-top">
+                <span class="yk-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 21V3h6a5 5 0 0 1 0 10H5
+                                 M5 17h12"/>
+                    </svg>
+                </span>
+
+                <span class="yk-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <span class="yk-text">
+                Благодаря какой тактике переговоров сэкономили компании 12 млн руб.
+            </span>
+
+        </a>
+
+        <!-- История 5. Трудовые отношения -->
+
+        <a href="https://e.law.ru/1220428#gl6" target="_top">
+
+            <div class="yk-top">
+                <span class="yk-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="5" width="14" height="16" rx="2"/>
+                        <rect x="9" y="2" width="6" height="5" rx="1"/>
+                        <path d="M8 12l2 2 4-4
+                                 M8 17h8"/>
+                    </svg>
+                </span>
+
+                <span class="yk-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <span class="yk-text">
+                Зачем юрист притворилась переписчиком населения
+            </span>
+
+        </a>
+
+    </div>
+
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+
+<script type="text/javascript">
+window.iFrameResizer = {
+    heightCalculationMethod: 'bodyOffset',
+    onReady: function () {
+        if (window.parentIFrame) {
+            window.parentIFrame.size();
+        }
+    }
+};
+</script>
+
+<script src="https://zhuzhzha78.github.io/interactive/shablon/iframeResizer.contentWindow.min.js" type="text/javascript"></script>
+
+<script>
+(function () {
+    var block = document.getElementById('yk-icon-stories');
+
+    function updateHeight() {
+        if (window.parentIFrame &&
+            typeof window.parentIFrame.size === 'function') {
+            window.parentIFrame.size();
+        }
+    }
+
+    if (block && typeof ResizeObserver !== 'undefined') {
+        var observer = new ResizeObserver(updateHeight);
+        observer.observe(block);
+    }
+
+    window.addEventListener('load', updateHeight);
+    window.addEventListener('resize', updateHeight);
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateHeight);
+    }
+})();
+</script>
