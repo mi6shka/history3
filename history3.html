@@ -7,7 +7,7 @@ html, body {
     min-height: 0;
 }
 
-.yk-icards {
+.yk-pills {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -18,14 +18,13 @@ html, body {
     padding: 4px;
     font-family: Georgia, "Times New Roman", serif !important;
     color: #603F99;
-    container-type: inline-size;
 }
 
-.yk-icards * {
+.yk-pills * {
     box-sizing: border-box;
 }
 
-.yk-icards h2 {
+.yk-pills h2 {
     margin: 0 0 16px;
     padding: 0;
     font-family: Georgia, "Times New Roman", serif !important;
@@ -36,26 +35,27 @@ html, body {
     color: #603F99;
 }
 
-.yk-icards .yk-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+.yk-pills .yk-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
     height: auto;
 }
 
-.yk-icards a {
-    grid-column: span 2;
+.yk-pills a {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    width: 100%;
     min-width: 0;
     min-height: 0;
     height: auto;
     background: #F4F0F9;
-    border: 1px solid #E5DCEF;
-    border-radius: 10px;
+    border-left: 4px solid #603F99;
+    border-radius: 0 9px 9px 0;
     color: #603F99 !important;
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: 16px !important;
@@ -63,224 +63,96 @@ html, body {
     line-height: 1.4 !important;
     text-decoration: none !important;
     overflow-wrap: anywhere;
-    transition: background-color .15s ease,
-                border-color .15s ease;
+    transition: background-color .2s ease,
+                color .2s ease;
 }
 
-.yk-icards a:last-child {
-    grid-column: 2 / span 2;
+.yk-pills .yk-text {
+    min-width: 0;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
 }
 
-.yk-icards a:hover {
-    background: #E9E0F5;
-    border-color: #603F99;
-}
-
-.yk-icards a:active {
-    background: #DCD0ED;
-}
-
-.yk-icards a:focus-visible {
-    outline: 2px solid #603F99;
-    outline-offset: -3px;
-}
-
-.yk-icards .yk-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.yk-icards .yk-symbol {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    background: #603F99;
-    border-radius: 9px;
-    color: #FFFFFF;
-}
-
-.yk-icards .yk-symbol svg {
+.yk-pills .yk-arrow {
     display: block;
-    width: 23px;
-    height: 23px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.yk-icards .yk-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: 20px !important;
+    font-size: 22px !important;
     line-height: 1 !important;
-    flex-shrink: 0;
+    color: inherit !important;
+    transition: transform .2s ease;
 }
 
-.yk-icards .yk-text {
-    display: block;
-    font-family: Georgia, "Times New Roman", serif !important;
-    font-size: 16px !important;
-    font-weight: 400 !important;
-    line-height: 1.4 !important;
+.yk-pills a:hover {
+    background: #603F99;
+    color: #FFFFFF !important;
 }
 
-@container (max-width: 440px) {
-    .yk-icards .yk-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .yk-icards a,
-    .yk-icards a:last-child {
-        grid-column: 1;
-    }
+.yk-pills a:hover .yk-arrow {
+    transform: translateX(4px);
 }
 
-@supports not (container-type: inline-size) {
-    @media (max-width: 440px) {
-        .yk-icards .yk-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
+.yk-pills a:active {
+    background: #503180;
+    color: #FFFFFF !important;
+}
 
-        .yk-icards a,
-        .yk-icards a:last-child {
-            grid-column: 1;
-        }
+.yk-pills a:focus-visible {
+    outline: 2px solid #603F99;
+    outline-offset: 2px;
+}
+
+@media (max-width: 440px) {
+    .yk-pills a {
+        padding: 12px 14px;
+        gap: 10px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .yk-icards a {
+    .yk-pills a,
+    .yk-pills .yk-arrow {
         transition: none;
+    }
+
+    .yk-pills a:hover .yk-arrow {
+        transform: none;
     }
 }
 </style>
 
-<nav class="yk-icards" id="yk-icon-stories" aria-label="Истории коллег">
+<nav class="yk-pills" id="yk-pills-stories" aria-label="Истории коллег">
 
     <h2>Выберите историю, которую хотите прочитать первой</h2>
 
-    <div class="yk-grid">
-
-        <!-- История 1. Налоговая проверка -->
+    <div class="yk-links">
 
         <a href="https://e.law.ru/1220428#gl1" target="_top">
-
-            <div class="yk-top">
-                <span class="yk-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 3h10l4 4v14H5z
-                                 M14 3v5h5
-                                 M8 12h8
-                                 M8 16h6"/>
-                    </svg>
-                </span>
-
-                <span class="yk-arrow" aria-hidden="true">↗</span>
-            </div>
-
-            <span class="yk-text">
-                Как вышли на связь с неуловимым налоговым инспектором
-            </span>
-
+            <span class="yk-text">Как вышли на связь с неуловимым налоговым инспектором</span>
+            <span class="yk-arrow" aria-hidden="true">→</span>
         </a>
-
-        <!-- История 2. Судебный спор -->
 
         <a href="https://e.law.ru/1220428#gl2" target="_top">
-
-            <div class="yk-top">
-                <span class="yk-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 3v17
-                                 M7 21h10
-                                 M3 6h18
-                                 M6 6l-4 9h8z
-                                 M18 6l-4 9h8z"/>
-                    </svg>
-                </span>
-
-                <span class="yk-arrow" aria-hidden="true">↗</span>
-            </div>
-
-            <span class="yk-text">
-                Зачем юристы намеренно ссорились в зале суда
-            </span>
-
+            <span class="yk-text">Зачем юристы намеренно ссорились в зале суда</span>
+            <span class="yk-arrow" aria-hidden="true">→</span>
         </a>
-
-        <!-- История 3. Общее собрание -->
 
         <a href="https://e.law.ru/1220428#gl3" target="_top">
-
-            <div class="yk-top">
-                <span class="yk-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="6" r="3"/>
-                        <path d="M6 20v-3a6 6 0 0 1 12 0v3
-                                 M4 8a3 3 0 0 0 0 6
-                                 M20 8a3 3 0 0 1 0 6
-                                 M2 20v-2
-                                 M22 20v-2"/>
-                    </svg>
-                </span>
-
-                <span class="yk-arrow" aria-hidden="true">↗</span>
-            </div>
-
-            <span class="yk-text">
-                Чем мотивировали собственников прийти на общее собрание
-            </span>
-
+            <span class="yk-text">Чем мотивировали собственников прийти на общее собрание</span>
+            <span class="yk-arrow" aria-hidden="true">→</span>
         </a>
-
-        <!-- История 4. Переговоры -->
 
         <a href="https://e.law.ru/1220428#gl5" target="_top">
-
-            <div class="yk-top">
-                <span class="yk-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M8 21V3h6a5 5 0 0 1 0 10H5
-                                 M5 17h12"/>
-                    </svg>
-                </span>
-
-                <span class="yk-arrow" aria-hidden="true">↗</span>
-            </div>
-
-            <span class="yk-text">
-                Благодаря какой тактике переговоров сэкономили компании 12 млн руб.
-            </span>
-
+            <span class="yk-text">Благодаря какой тактике переговоров сэкономили компании 12 млн руб.</span>
+            <span class="yk-arrow" aria-hidden="true">→</span>
         </a>
 
-        <!-- История 5. Трудовые отношения -->
-
         <a href="https://e.law.ru/1220428#gl6" target="_top">
-
-            <div class="yk-top">
-                <span class="yk-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="5" y="5" width="14" height="16" rx="2"/>
-                        <rect x="9" y="2" width="6" height="5" rx="1"/>
-                        <path d="M8 12l2 2 4-4
-                                 M8 17h8"/>
-                    </svg>
-                </span>
-
-                <span class="yk-arrow" aria-hidden="true">↗</span>
-            </div>
-
-            <span class="yk-text">
-                Зачем юрист притворилась переписчиком населения
-            </span>
-
+            <span class="yk-text">Зачем юрист притворилась переписчиком населения</span>
+            <span class="yk-arrow" aria-hidden="true">→</span>
         </a>
 
     </div>
@@ -304,7 +176,7 @@ window.iFrameResizer = {
 
 <script>
 (function () {
-    var block = document.getElementById('yk-icon-stories');
+    var block = document.getElementById('yk-pills-stories');
 
     function updateHeight() {
         if (window.parentIFrame &&
@@ -326,3 +198,4 @@ window.iFrameResizer = {
     }
 })();
 </script>
+
